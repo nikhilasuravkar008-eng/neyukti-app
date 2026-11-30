@@ -22,3 +22,9 @@ export interface OpenRole {
   maxYears: number
 }
 
+// Shown on Sign up when someone arrives from a company's invite link.
+export interface Invite {
+  companyName: string
+  roleTitle: string
+  city: string
+}

@@ -1,4 +1,4 @@
-import type { Candidate, OpenRole } from './types'
+import type { Candidate, Invite, OpenRole } from './types'
 
 // Mock API. The backend is built by someone else: every screen calls these functions only,
 // so swapping in the real API later means changing this file, not the screens.
@@ -6,7 +6,7 @@ import type { Candidate, OpenRole } from './types'
 const delay = <T,>(v: T, ms = 250) => new Promise<T>((r) => setTimeout(() => r(v), ms))
 
 // Set a flag to true to test that screen's error state.
-export const mockControls = { failRoles: false }
+export const mockControls = { failRoles: false, failSendCode: false }
 
 const SAMPLE_ROLES: OpenRole[] = [
   { id: 'mr', title: 'Medical Representative', company: { id: 'ep', name: 'Example Pharma' }, city: 'Mumbai West', salary: '₹5–7 LPA', minYears: 1, maxYears: 4 },
@@ -25,5 +25,24 @@ export const api = {
     await delay(null, 400)
     if (mockControls.failRoles) throw new Error('Could not load open roles')
     return SAMPLE_ROLES
+  },
+
+  sendCode: async (_contact: string): Promise<void> => {
+    await delay(null, 500)
+    if (mockControls.failSendCode) throw new Error('SEND_FAILED')
+  },
+
+  // Mock: any code works, except 0000, so the wrong-code state can be tested.
+  verifyCode: async (_contact: string, code: string): Promise<void> => {
+    await delay(null, 500)
+    if (code === '0000') throw new Error('WRONG_CODE')
+  },
+
+  // Mock: only the token "example-pharma-tm" is a valid invite.
+  getInvite: async (token: string): Promise<Invite | null> => {
+    await delay(null, 200)
+    return token === 'example-pharma-tm'
+      ? { companyName: 'Example Pharma', roleTitle: 'Territory Manager', city: 'Mumbai West' }
+      : null
   },
 }
