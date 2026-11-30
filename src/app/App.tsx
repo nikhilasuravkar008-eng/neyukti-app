@@ -2,9 +2,12 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { CandidateLayout } from './CandidateLayout'
 import { PublicLayout } from './PublicLayout'
 import { RequireAuth } from './RequireAuth'
+import { SetupGuard, SetupRedirect } from './SetupGuard'
 import { Placeholder } from '../pages/candidate/Placeholder'
 import { SignUp } from '../pages/public/SignUp'
 import { Welcome } from '../pages/public/Welcome'
+import { ChooseHow } from '../pages/setup/ChooseHow'
+import { SetupPlaceholder } from '../pages/setup/SetupPlaceholder'
 
 // Each page replaces its Placeholder as we build it (see the tracker).
 export function App() {
@@ -17,7 +20,17 @@ export function App() {
       <Route path="/" element={<Navigate to="/welcome" replace />} />
 
       <Route element={<RequireAuth />}>
-        <Route path="/setup" element={<Placeholder title="Set-up" />} />
+        <Route path="/setup">
+          <Route index element={<SetupRedirect />} />
+          <Route element={<SetupGuard step="start" />}>
+            <Route path="start" element={<ChooseHow />} />
+          </Route>
+          <Route element={<SetupGuard step="profile" />}>
+            <Route path="resume" element={<SetupPlaceholder title="Scan your resume" />} />
+            <Route path="manual" element={<SetupPlaceholder title="Fill in your profile" />} />
+          </Route>
+        </Route>
+
         <Route path="/candidate" element={<CandidateLayout />}>
           <Route path="home" element={<Placeholder title="Home" />} />
           <Route path="discover" element={<Placeholder title="Discover jobs" />} />
