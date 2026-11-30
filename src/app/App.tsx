@@ -7,6 +7,7 @@ import { Placeholder } from '../pages/candidate/Placeholder'
 import { SignUp } from '../pages/public/SignUp'
 import { Welcome } from '../pages/public/Welcome'
 import { ChooseHow } from '../pages/setup/ChooseHow'
+import { KeyDetails } from '../pages/setup/KeyDetails'
 import { ManualProfile } from '../pages/setup/ManualProfile'
 import { SetupPlaceholder } from '../pages/setup/SetupPlaceholder'
 
@@ -31,7 +32,10 @@ export function App() {
             <Route path="manual" element={<ManualProfile />} />
           </Route>
           <Route element={<SetupGuard step="basics" />}>
-            <Route path="key-details" element={<SetupPlaceholder title="Key details" step={3} back="profile" />} />
+            <Route path="key-details" element={<KeyDetails />} />
+          </Route>
+          <Route element={<SetupGuard step="review" />}>
+            <Route path="review" element={<SetupPlaceholder title="Review" step={4} back="/setup/key-details" />} />
           </Route>
         </Route>
 

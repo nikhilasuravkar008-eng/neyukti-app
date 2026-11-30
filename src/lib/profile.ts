@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import type { KeyDetails, KeyDetailsField } from './keyDetails'
 
 // What the candidate types on the Manual screen. Saved as they type.
 export interface ManualDraft {
@@ -34,6 +35,9 @@ export const SAMPLE_MANUAL: ManualDraft = {
 interface ProfileState {
   manual: ManualDraft
   setManual: (m: ManualDraft) => void
+  keyDetails: KeyDetails | null // null until the Key details screen is first opened
+  prefilled: KeyDetailsField[] // which fields were filled in for the candidate
+  setKeyDetails: (k: KeyDetails, prefilled: KeyDetailsField[]) => void
 }
 
 // MOCK: kept in this browser. The real backend will save the profile per account.
@@ -42,6 +46,9 @@ export const useProfile = create<ProfileState>()(
     (set) => ({
       manual: EMPTY_MANUAL,
       setManual: (manual) => set({ manual }),
+      keyDetails: null,
+      prefilled: [],
+      setKeyDetails: (keyDetails, prefilled) => set({ keyDetails, prefilled }),
     }),
     { name: 'neyukti-profile' },
   ),

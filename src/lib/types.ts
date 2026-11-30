@@ -29,10 +29,13 @@ export interface Invite {
   city: string
 }
 
-// Options for the profile forms (qualification, skills, therapy areas, languages).
+// Options for the profile forms.
 export interface ProfileOptions {
   qualifications: string[]
   skills: string[]
   therapyAreas: string[]
   languages: string[]
+  designations: string[]
+  roles: string[] // roles a candidate can say they want
+  cities: string[]
 }

@@ -46,7 +46,7 @@ export const api = {
       : null
   },
 
-    // Mock lists. The real backend may serve these, or they may stay fixed (to confirm).
+  // Mock lists. The real backend may serve these, or they may stay fixed (to confirm).
   getProfileOptions: async (): Promise<ProfileOptions> => {
     await delay(null, 200)
     return {
@@ -61,6 +61,9 @@ export const api = {
       ],
       therapyAreas: ['Cardiology', 'Diabetes', 'Respiratory', 'Oncology', 'Vaccines', 'Neurology', 'Gastro', 'Dermatology'],
       languages: ['English', 'Hindi', 'Marathi', 'Gujarati', 'Tamil', 'Telugu', 'Kannada', 'Bengali'],
+      designations: ['Trainee MR', 'Medical Representative', 'Senior MR', 'Territory Manager', 'Area Sales Manager', 'Regional Sales Manager', 'Sales Trainer', 'Product Executive'],
+      roles: ['Medical Representative', 'Territory Manager', 'Area Sales Manager', 'Regional Sales Manager', 'Zonal Sales Manager', 'Sales Trainer', 'Product Executive', 'Key Account Manager'],
+      cities: ['Mumbai', 'Thane', 'Navi Mumbai', 'Pune', 'Nashik', 'Ahmedabad', 'Nagpur'],
     }
   },
 }
