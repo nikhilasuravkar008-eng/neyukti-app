@@ -1,4 +1,4 @@
-import type { Candidate, Invite, OpenRole } from './types'
+import type { Candidate, Invite, OpenRole, ProfileOptions } from './types'
 
 // Mock API. The backend is built by someone else: every screen calls these functions only,
 // so swapping in the real API later means changing this file, not the screens.
@@ -44,5 +44,23 @@ export const api = {
     return token === 'example-pharma-tm'
       ? { companyName: 'Example Pharma', roleTitle: 'Territory Manager', city: 'Mumbai West' }
       : null
+  },
+
+    // Mock lists. The real backend may serve these, or they may stay fixed (to confirm).
+  getProfileOptions: async (): Promise<ProfileOptions> => {
+    await delay(null, 200)
+    return {
+      qualifications: ['B.Pharm', 'M.Pharm', 'D.Pharm', 'B.Sc', 'M.Sc', 'MBA'],
+      skills: [
+        'Brand planning', 'Budget management', 'CME planning', 'CRM tools', 'Call reporting', 'Coaching',
+        'Cold-chain coordination', 'Content creation', 'Distributor management', 'Doctor detailing',
+        'Hiring and training', 'Hospital tenders', 'KOL engagement', 'Key account management',
+        'Multi-team leadership', 'Paediatrician engagement', 'Product knowledge', 'RCPA analysis',
+        'Sales forecasting', 'Team coaching', 'Team management', 'Territory coverage', 'Territory planning',
+        'Training certification', 'Training delivery', 'Zonal business planning',
+      ],
+      therapyAreas: ['Cardiology', 'Diabetes', 'Respiratory', 'Oncology', 'Vaccines', 'Neurology', 'Gastro', 'Dermatology'],
+      languages: ['English', 'Hindi', 'Marathi', 'Gujarati', 'Tamil', 'Telugu', 'Kannada', 'Bengali'],
+    }
   },
 }

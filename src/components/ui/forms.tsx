@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
+import { forwardRef, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes } from 'react'
 
 export function Field({ id, label, hint, error, required, children }: { id: string; label: string; hint?: string; error?: string; required?: boolean; children: ReactNode }) {
   return (
@@ -61,3 +61,60 @@ export const Checkbox = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInp
     </label>
   ),
 )
+
+// Like Field, but for a group of controls (chips, a checkbox plus a text box) instead of one input.
+export function FieldSet({ id, label, hint, error, required, children }: { id: string; label: string; hint?: string; error?: string; required?: boolean; children: ReactNode }) {
+  return (
+    <div role="group" aria-labelledby={`${id}-label`} className="flex flex-col gap-2">
+      <span id={`${id}-label`} className="text-sm font-medium text-ink">
+        {label}
+        {required && <span className="text-err"> *</span>}
+      </span>
+      {children}
+      {hint && !error && <p className="text-xs text-muted">{hint}</p>}
+      {error && <p id={`${id}-error`} role="alert" className="text-xs text-err">{error}</p>}
+    </div>
+  )
+}
+
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean }>(
+  ({ invalid, className, ...p }, ref) => (
+    <textarea
+      ref={ref}
+      aria-invalid={invalid || undefined}
+      className={clsx(
+        'w-full rounded-lg border bg-white px-3 py-2 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30',
+        invalid ? 'border-err' : 'border-muted/70',
+        className,
+      )}
+      {...p}
+    />
+  ),
+)
+
+// Tap-to-select chips. multiple=false allows one choice, and tapping it again clears it.
+export function ChipGroup({ options, value, onChange, multiple = true }: { options: string[]; value: string[]; onChange: (v: string[]) => void; multiple?: boolean }) {
+  const all = [...options, ...value.filter((v) => !options.includes(v))]
+  const toggle = (o: string) => {
+    const on = value.includes(o)
+    onChange(multiple ? (on ? value.filter((v) => v !== o) : [...value, o]) : on ? [] : [o])
+  }
+  return (
+    <div className="flex flex-wrap gap-2">
+      {all.map((o) => (
+        <button
+          key={o}
+          type="button"
+          aria-pressed={value.includes(o)}
+          onClick={() => toggle(o)}
+          className={clsx(
+            'min-h-10 rounded-full border px-4 text-sm transition-colors',
+            value.includes(o) ? 'border-navy-900 bg-navy-900 text-white' : 'border-muted/70 bg-white text-ink hover:bg-navy-50',
+          )}
+        >
+          {o}
+        </button>
+      ))}
+    </div>
+  )
+}

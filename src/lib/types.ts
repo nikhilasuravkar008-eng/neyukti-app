@@ -28,3 +28,11 @@ export interface Invite {
   roleTitle: string
   city: string
 }
+
+// Options for the profile forms (qualification, skills, therapy areas, languages).
+export interface ProfileOptions {
+  qualifications: string[]
+  skills: string[]
+  therapyAreas: string[]
+  languages: string[]
+}
