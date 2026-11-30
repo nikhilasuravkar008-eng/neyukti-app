@@ -1,9 +1,29 @@
+import type { Candidate, OpenRole } from './types'
+
 // Mock API. The backend is built by someone else: every screen calls these functions only,
 // so swapping in the real API later means changing this file, not the screens.
-export interface Candidate { id: string; name: string; headline: string; city: string }
 
 const delay = <T,>(v: T, ms = 250) => new Promise<T>((r) => setTimeout(() => r(v), ms))
 
+// Set a flag to true to test that screen's error state.
+export const mockControls = { failRoles: false }
+
+const SAMPLE_ROLES: OpenRole[] = [
+  { id: 'mr', title: 'Medical Representative', company: { id: 'ep', name: 'Example Pharma' }, city: 'Mumbai West', salary: '₹5–7 LPA', minYears: 1, maxYears: 4 },
+  { id: 'tm', title: 'Territory Manager', company: { id: 'ep', name: 'Example Pharma' }, city: 'Mumbai West', salary: '₹10–14 LPA', minYears: 4, maxYears: 8 },
+  { id: 'asm', title: 'Area Sales Manager', company: { id: 'ep', name: 'Example Pharma' }, city: 'Pune', salary: '₹14–18 LPA', minYears: 6, maxYears: 10 },
+  { id: 'rsm', title: 'Regional Sales Manager', company: { id: 'ep', name: 'Example Pharma' }, city: 'West zone', salary: '₹22–28 LPA', minYears: 10, maxYears: 15 },
+  { id: 'st', title: 'Sales Trainer', company: { id: 'ep', name: 'Example Pharma' }, city: 'Mumbai HO', salary: '₹9–13 LPA', minYears: 5, maxYears: 10 },
+  { id: 'x-nova', title: 'Product Executive · Cardiology', company: { id: 'nova', name: 'Nova Lifesciences' }, city: 'Thane', salary: '₹9–12 LPA', minYears: 2, maxYears: 5 },
+  { id: 'x-vaxa', title: 'Business Executive · Vaccines', company: { id: 'vaxa', name: 'Vaxa Biologics' }, city: 'Mumbai', salary: '₹8–10 LPA', minYears: 2, maxYears: 5 },
+]
+
 export const api = {
   getMe: () => delay<Candidate>({ id: 'me', name: 'Priya Sharma', headline: 'Medical Representative', city: 'Mumbai' }),
+
+  getOpenRoles: async (): Promise<OpenRole[]> => {
+    await delay(null, 400)
+    if (mockControls.failRoles) throw new Error('Could not load open roles')
+    return SAMPLE_ROLES
+  },
 }
