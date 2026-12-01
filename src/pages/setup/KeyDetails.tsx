@@ -2,12 +2,13 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { api } from '../../lib/api'
-import { KEY_DETAILS_LABEL, keyDetailsErrors, seedFromManual, type KeyDetails as Details, type KeyDetailsField } from '../../lib/keyDetails'
+import { KEY_DETAILS_LABEL, SAMPLE_KEY_DETAILS, keyDetailsErrors, seedFromManual, type KeyDetails as Details, type KeyDetailsField } from '../../lib/keyDetails'
 import { useProfile } from '../../lib/profile'
 import { routeForStage, useSetup } from '../../lib/setup'
 import { Banner, Button, Card, Pill } from '../../components/ui'
 import { ChipGroup, Input } from '../../components/ui/forms'
 import { SetupShell } from '../../components/setup/SetupShell'
+
 
 function KDField({ id, prefilled, hint, error, children }: { id: KeyDetailsField; prefilled: boolean; hint?: string; error?: string; children: ReactNode }) {
   return (
@@ -54,6 +55,7 @@ export function KeyDetails() {
   const saved = useProfile((s) => s.keyDetails)
   const savedPrefilled = useProfile((s) => s.prefilled)
   const setKeyDetails = useProfile((s) => s.setKeyDetails)
+  const syncKeyDetails = useProfile((s) => s.syncKeyDetails)
   const path = useSetup((s) => s.path)
   const reachStage = useSetup((s) => s.reachStage)
   const optionsQ = useQuery({ queryKey: ['profile-options'], queryFn: api.getProfileOptions, staleTime: Infinity })
@@ -96,8 +98,14 @@ export function KeyDetails() {
   const onContinue = () => {
     if (n > 0) return
     setKeyDetails({ ...b, years: String(Number(b.years)) }, prefilled)
+    syncKeyDetails() // update the profile with what was typed here
     reachStage('review')
     navigate('/setup/review')
+  }
+
+  const fillSample = () => {
+    setB(SAMPLE_KEY_DETAILS)
+    setTouched({ name: true, location: true, years: true, desig: true, roles: true, locs: true, ctc: true })
   }
 
   const shownPrefill = prefilled.filter((k) => ['name', 'location', 'years', 'desig'].includes(k)).length
@@ -124,6 +132,10 @@ export function KeyDetails() {
         )}
       </p>
       <p className="text-xs text-muted">Recruiters see this only after you approve your profile. Your expected package is shared only when you apply.</p>
+
+      {import.meta.env.DEV && (
+        <Button type="button" variant="ghost" className="self-start" onClick={fillSample}>Fill with sample</Button>
+      )}
 
       {optionsQ.isError && (
         <Banner tone="err">

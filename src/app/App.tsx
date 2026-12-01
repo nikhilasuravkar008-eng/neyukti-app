@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { CandidateLayout } from './CandidateLayout'
 import { PublicLayout } from './PublicLayout'
+import { RequireApproved } from './RequireApproved'
 import { RequireAuth } from './RequireAuth'
 import { SetupGuard, SetupRedirect } from './SetupGuard'
 import { Placeholder } from '../pages/candidate/Placeholder'
@@ -9,6 +10,7 @@ import { Welcome } from '../pages/public/Welcome'
 import { ChooseHow } from '../pages/setup/ChooseHow'
 import { KeyDetails } from '../pages/setup/KeyDetails'
 import { ManualProfile } from '../pages/setup/ManualProfile'
+import { Review } from '../pages/setup/Review'
 import { SetupPlaceholder } from '../pages/setup/SetupPlaceholder'
 
 // Each page replaces its Placeholder as we build it (see the tracker).
@@ -35,16 +37,18 @@ export function App() {
             <Route path="key-details" element={<KeyDetails />} />
           </Route>
           <Route element={<SetupGuard step="review" />}>
-            <Route path="review" element={<SetupPlaceholder title="Review" step={4} back="/setup/key-details" />} />
+            <Route path="review" element={<Review />} />
           </Route>
         </Route>
 
-        <Route path="/candidate" element={<CandidateLayout />}>
-          <Route path="home" element={<Placeholder title="Home" />} />
-          <Route path="discover" element={<Placeholder title="Discover jobs" />} />
-          <Route path="matches" element={<Placeholder title="My job matches" />} />
-          <Route path="applications" element={<Placeholder title="Applications" />} />
-          <Route path="profile" element={<Placeholder title="Profile" />} />
+        <Route element={<RequireApproved />}>
+          <Route path="/candidate" element={<CandidateLayout />}>
+            <Route path="home" element={<Placeholder title="Home" />} />
+            <Route path="discover" element={<Placeholder title="Discover jobs" />} />
+            <Route path="matches" element={<Placeholder title="My job matches" />} />
+            <Route path="applications" element={<Placeholder title="Applications" />} />
+            <Route path="profile" element={<Placeholder title="Profile" />} />
+          </Route>
         </Route>
       </Route>
 

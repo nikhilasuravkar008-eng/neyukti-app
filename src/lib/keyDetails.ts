@@ -74,3 +74,15 @@ export function seedFromManual(m: ManualDraft): { values: KeyDetails; prefilled:
   }
   return { values, prefilled }
 }
+
+// Dev shortcut ("Fill with sample") for testing.
+export const SAMPLE_KEY_DETAILS: KeyDetails = {
+  name: 'Priya Sharma',
+  location: 'Andheri, Mumbai',
+  years: '10',
+  desig: 'Medical Representative',
+  roles: ['Territory Manager'],
+  locs: ['Mumbai'],
+  ctcMin: '11',
+  ctcMax: '14',
+}

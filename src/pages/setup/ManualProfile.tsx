@@ -17,6 +17,7 @@ export function ManualProfile() {
   const setManual = useProfile((s) => s.setManual)
   const choosePath = useSetup((s) => s.choosePath)
   const reachStage = useSetup((s) => s.reachStage)
+  const resetProfile = useProfile((s) => s.resetProfile)
   const optionsQ = useQuery({ queryKey: ['profile-options'], queryFn: api.getProfileOptions, staleTime: Infinity })
   const options = optionsQ.data
   const [missing, setMissing] = useState(false)
@@ -47,6 +48,7 @@ export function ManualProfile() {
   const onValid = (values: ManualDraft) => {
     setMissing(false)
     setManual(values)
+    resetProfile() // Review rebuilds the profile from this form
     choosePath('manual')
     reachStage('basics')
     navigate('/setup/key-details')

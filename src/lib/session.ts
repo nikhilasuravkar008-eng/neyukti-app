@@ -2,8 +2,8 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
 interface Consent {
-  process: boolean // required
-  talent: boolean // optional: join the talent database
+  process: boolean // required, ticked at sign-up
+  talent: boolean // optional, asked on the Review step
 }
 
 interface SessionState {
@@ -11,6 +11,7 @@ interface SessionState {
   contact: string | null
   consent: Consent
   signIn: (contact: string, consent: Consent) => void
+  setTalentConsent: (v: boolean) => void
   signOut: () => void
 }
 
@@ -23,6 +24,7 @@ export const useSession = create<SessionState>()(
       contact: null,
       consent: { process: false, talent: false },
       signIn: (contact, consent) => set({ signedIn: true, contact, consent }),
+      setTalentConsent: (talent) => set((s) => ({ consent: { ...s.consent, talent } })),
       signOut: () => set({ signedIn: false, contact: null, consent: { process: false, talent: false } }),
     }),
     { name: 'neyukti-session' },

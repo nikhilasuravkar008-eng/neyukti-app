@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import type { KeyDetails, KeyDetailsField } from './keyDetails'
+import { applyKeyDetails, profileFromManual, type Profile } from './profileModel'
 
 // What the candidate types on the Manual screen. Saved as they type.
 export interface ManualDraft {
@@ -38,6 +39,16 @@ interface ProfileState {
   keyDetails: KeyDetails | null // null until the Key details screen is first opened
   prefilled: KeyDetailsField[] // which fields were filled in for the candidate
   setKeyDetails: (k: KeyDetails, prefilled: KeyDetailsField[]) => void
+
+  profile: Profile | null // built when Review is first opened
+  edited: string[] // sections the candidate has edited
+  approved: boolean
+  approvedAt: string | null // ISO time
+  ensureProfile: (contact: string | null) => void
+  syncKeyDetails: () => void // push key details into an existing profile
+  updateProfile: (patch: Partial<Profile>, key: string) => void
+  resetProfile: () => void // the Manual form was submitted again: rebuild from it
+  approve: () => void
 }
 
 // MOCK: kept in this browser. The real backend will save the profile per account.
@@ -49,6 +60,18 @@ export const useProfile = create<ProfileState>()(
       keyDetails: null,
       prefilled: [],
       setKeyDetails: (keyDetails, prefilled) => set({ keyDetails, prefilled }),
+
+      profile: null,
+      edited: [],
+      approved: false,
+      approvedAt: null,
+      ensureProfile: (contact) =>
+        set((s) => (s.profile ? s : { profile: profileFromManual(s.manual, s.keyDetails, contact), edited: ['skills', 'therapy', 'languages', 'employers'] })),
+      syncKeyDetails: () => set((s) => (s.profile && s.keyDetails ? { profile: applyKeyDetails(s.profile, s.keyDetails) } : s)),
+      updateProfile: (patch, key) =>
+        set((s) => (s.profile ? { profile: { ...s.profile, ...patch }, edited: s.edited.includes(key) ? s.edited : [...s.edited, key] } : s)),
+      resetProfile: () => set({ profile: null, edited: [] }),
+      approve: () => set({ approved: true, approvedAt: new Date().toISOString() }),
     }),
     { name: 'neyukti-profile' },
   ),
